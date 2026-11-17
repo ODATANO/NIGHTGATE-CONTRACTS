@@ -5,7 +5,9 @@
 import { describe, test, expect } from 'vitest';
 import {
     buildAttestationVaultWitnesses,
-    deriveAttestationSecret
+    deriveAttestationSecret,
+    prepareVaultBatch,
+    type PreparedCall
 } from '@odatano/contract-kit';
 
 describe('deriveAttestationSecret', () => {
@@ -314,5 +316,45 @@ describe('buildAttestationVaultWitnesses: cross-root docPair witnesses (proveDoc
         expect(Buffer.from(w.doc_salt_a({ privateState: null })[1]).toString('hex')).toBe('22'.repeat(32));
         holder.current = { siblings: ['1'.repeat(64), '2'.repeat(64), '3'.repeat(64), '4'.repeat(64)], dirs: [true, false, true, false] };
         expect(() => w.doc_schema({ privateState: null })).toThrow(/schema/);
+    });
+});
+
+describe('prepareVaultBatch', () => {
+    const secret = new Uint8Array(32).fill(0xcd);
+    const siblings = (digit: string) => [digit, digit, digit, digit].map((n) => n.repeat(64));
+    const proofA = { fieldValue: '100', siblings: siblings('1'), dirs: [true, false, false, false] };
+    const proofB = { fieldValue: '200', siblings: siblings('5'), dirs: [false, true, true, true] };
+    const call = (circuitId: string, extra: Partial<PreparedCall> = {}): PreparedCall =>
+        ({ circuitId, args: [new Uint8Array(32)], witnesses: buildAttestationVaultWitnesses(), ...extra });
+
+    test('shares one witnesses object and hands each call its own proof bundle', () => {
+        const batch = prepareVaultBatch(
+            [call('attest'), call('proveFieldPredicate', { merkleProof: proofA }), call('proveFieldPredicate', { merkleProof: proofB })],
+            { attestationSecret: secret }
+        );
+
+        expect(batch.calls.map((c) => c.circuitId)).toEqual(['attest', 'proveFieldPredicate', 'proveFieldPredicate']);
+        expect(batch.calls.every((c) => !('witnesses' in c))).toBe(true);
+        expect(batch.witnesses.local_secret_key({ privateState: null })[1]).toEqual(secret);
+
+        batch.calls[1].before();
+        expect(batch.witnesses.field_value({ privateState: null })[1]).toBe(100n);
+        batch.calls[2].before();
+        expect(batch.witnesses.field_value({ privateState: null })[1]).toBe(200n);
+        // A call without a bundle clears it, so it cannot read the bundle of the call before it.
+        batch.calls[0].before();
+        expect(() => batch.witnesses.field_value({ privateState: null })).toThrow(/empty batch proof holder/);
+    });
+
+    test('builds the witnesses for the slot width of the calls', () => {
+        const wide = { fieldValue: '7', siblings: ['1', '2', '3', '4', '5'].map((n) => n.repeat(64)), dirs: [true, false, false, false, true] };
+        const batch = prepareVaultBatch([call('proveFieldPredicate', { merkleProof: wide, slotWidth: 32 })]);
+        batch.calls[0].before();
+        expect(batch.witnesses.merkle_siblings({ privateState: null })[1]).toHaveLength(5);
+    });
+
+    test('refuses an empty list and calls of different slot widths', () => {
+        expect(() => prepareVaultBatch([])).toThrow(/non-empty array/);
+        expect(() => prepareVaultBatch([call('attest', { slotWidth: 16 }), call('attest', { slotWidth: 32 })])).toThrow(/different slot widths \(16, 32\)/);
     });
 });

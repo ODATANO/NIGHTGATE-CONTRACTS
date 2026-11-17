@@ -5,7 +5,7 @@
  * never invoke local_secret_key, so a holder proves without it.
  */
 
-import { buildAttestationVaultWitnesses, type AttestationVaultWitnesses, type MerkleProof, type DocPair } from './witnesses.js';
+import { buildAttestationVaultWitnesses, type AttestationVaultWitnesses, type MerkleProof, type MerkleProofHolder, type DocPair } from './witnesses.js';
 import { hexToBytes32, bytesToHex } from './hex.js';
 
 const nowSeconds = () => Math.floor(Date.now() / 1000);
@@ -228,5 +228,36 @@ export function prepareProveFieldsDiffer({ recordKeyA, recordKeyB, k, validUntil
         args: [hexToBytes32(recordKeyA, 'recordKeyA'), hexToBytes32(recordKeyB, 'recordKeyB'), 1n, Array.from({ length: width }, () => false), BigInt(kNum), claimValidUntil(validUntil)],
         witnesses: buildAttestationVaultWitnesses({ attestationSecret, merkleProof: { docPair }, slotWidth }),
         merkleProof: { docPair }, slotWidth
+    };
+}
+
+/** One call of a vault batch. `before` hands the call's proof bundle to the shared witnesses. */
+export interface VaultBatchCall {
+    circuitId: string;
+    args: PreparedCall['args'];
+    before: () => void;
+}
+
+/**
+ * Turns prepared vault calls into one batch for one transaction: one witnesses object for all calls,
+ * and per call a `before` hook to run right before the call is built.
+ */
+export function prepareVaultBatch(
+    calls: PreparedCall[],
+    { attestationSecret }: { attestationSecret?: Uint8Array } = {}
+): { calls: VaultBatchCall[]; witnesses: AttestationVaultWitnesses } {
+    if (!Array.isArray(calls) || calls.length === 0) throw new Error('prepareVaultBatch: calls must be a non-empty array');
+    const widths = [...new Set(calls.map(c => c.slotWidth).filter((w): w is number => w !== undefined))];
+    if (widths.length > 1) throw new Error(`prepareVaultBatch: the calls target different slot widths (${widths.join(', ')})`);
+    const holder: MerkleProofHolder = {};
+    const witnesses = buildAttestationVaultWitnesses({
+        attestationSecret,
+        merkleProofHolder: holder,
+        ...(widths.length === 1 ? { slotWidth: widths[0] } : {})
+    });
+    return {
+        witnesses,
+        // Every call sets the bundle, so a call without one never reads the bundle of the call before it.
+        calls: calls.map(c => ({ circuitId: c.circuitId, args: c.args, before: () => { holder.current = c.merkleProof; } }))
     };
 }

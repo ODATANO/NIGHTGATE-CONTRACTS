@@ -32,6 +32,7 @@ import {
     computeFieldPredicateClaimKey
 } from '@odatano/contract-kit';
 import { emptyLeafKeyHex } from '@odatano/contract-kit';
+import { computeAttesterId } from '@odatano/contract-kit';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const artifactPath = path.join(repoRoot,
@@ -373,6 +374,7 @@ describe('registerDocument: registrar-gated ids, unregister, registrar transfer'
 
     test('the off-chain attester-id recompute matches the in-circuit caller_id', async () => {
         expect(sameBytes(v.registrarId, ownerId)).toBe(true);
+        expect(await computeAttesterId(ownerSecret)).toBe(Buffer.from(ownerId).toString('hex'));
     });
 
     test('a non-registrar registerDocument is rejected', async () => {

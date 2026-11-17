@@ -81,6 +81,15 @@ async function scalarTypes() {
     };
 }
 
+/** The attester id of an attestation secret, 64 hex: persistentHash<Bytes<32>>(secret), as the vault's `caller_id()`. */
+export async function computeAttesterId(attestationSecret: Uint8Array): Promise<string> {
+    if (!(attestationSecret instanceof Uint8Array) || attestationSecret.length !== 32) {
+        throw new Error('attestationSecret must be a 32-byte Uint8Array');
+    }
+    const { bytes32, rt } = await scalarTypes();
+    return bytesToHex(rt.persistentHash(bytes32, attestationSecret));
+}
+
 /** persistentHash(AttestRecordKey{tag, owner, payload_hash}), as the `recordKey` pure circuit. */
 export async function computeRecordKey(attesterId: string, payloadHash: string): Promise<string> {
     const { bytes32, u8 } = await scalarTypes();

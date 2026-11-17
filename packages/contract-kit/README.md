@@ -14,9 +14,10 @@ npm install @odatano/contract-kit @midnight-ntwrk/compact-runtime@0.21.0
 - `blake2b256Hex`, `fromHex32`, `emptyLeafKeyHex`: the on-chain hashing scheme and the padding-slot key.
 - `canonicalize`, `fieldKeyHex`, `scaleFieldValue`, `buildDocumentContentRoot`, `computeSchemaId`: a document's salted content root and schema id over the vault's pure circuits.
 - `buildMembershipSet`, `membershipPathFor`, `canonicalSetDigests`: the canonical depth-6 membership-set tree.
-- `computeRecordKey`, `computeFieldPredicateClaimKey`, `computeFieldEqualityClaimKey`, `computeFieldMembershipClaimKey`, `computeDocumentIntegrityClaimKey`, `computeDocumentDiffClaimKey`, `readPredicateResult`, `anchorOf`: claim keys byte-identical to the circuit, and the ledger read.
+- `computeAttesterId`, `computeRecordKey`, `computeFieldPredicateClaimKey`, `computeFieldEqualityClaimKey`, `computeFieldMembershipClaimKey`, `computeDocumentIntegrityClaimKey`, `computeDocumentDiffClaimKey`, `readPredicateResult`, `anchorOf`: the attester id of a secret, claim keys byte-identical to the circuit, and the ledger read.
 - `buildAttestationVaultWitnesses`, `deriveAttestationSecret`, `generateAttestationSecret`, `sealAttestationSecret`, `openAttestationSecret`: the vault witnesses and the attester secret.
 - `prepareAttest`, `prepareAnchorContentRoot`, `prepareProveFieldPredicate`, … , `recordKeyOf`: typed call inputs for every vault circuit.
+- `prepareVaultBatch`: prepared vault calls as one batch, with one witnesses object and a `before` hook per call.
 - `holderClaimKey`, `holderEntry`, `HOLDER_REGISTRY_CIRCUITS`: the holder registry's claim key rule.
 - `tokenName`, `issuerKeyOf`, `domainOf`, `tokenTypeOf`, `tokenFactoryWitnesses`, `prepareMint`, `prepareBurn`, `TOKEN_FACTORY_CIRCUITS`: the token factory's names, types and call inputs; `deriveTokenFactoryIssuerSecret(seed)`: the issuer secret of a wallet seed.
 - `InMemoryPrivateStateProvider`: for contracts without private state.
