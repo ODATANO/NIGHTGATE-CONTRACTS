@@ -2,12 +2,15 @@
  * The claim reader over a fake ledger.
  *
  * Exercises readPredicateResult against a FAKE `ledger()`-shaped object and a
- * fake queryContractState: no SDK, no chain. The claim-key recomputes need the
- * ESM compact-runtime and are covered by attestation-vault.test.ts (byte-exact
- * match to a circuit-emitted key).
+ * fake queryContractState: no chain. The byte-exact claim-key recomputes are
+ * covered by attestation-vault.test.ts; here only their input checks run.
  */
 import { describe, test, expect } from 'vitest';
-import { readPredicateResult, expandAllowedMask, anchoredRootOf, anchorOf } from '@odatano/contract-kit';
+import {
+    readPredicateResult, expandAllowedMask, anchoredRootOf, anchorOf,
+    computeRecordKey, computeFieldPredicateClaimKey, computeFieldEqualityClaimKey, computeFieldMembershipClaimKey,
+    computeDocumentIntegrityClaimKey, computeDocumentDiffClaimKey
+} from '@odatano/contract-kit';
 
 const b = (fill: number) => new Uint8Array(32).fill(fill);
 const hx = (u: Uint8Array) => Buffer.from(u).toString('hex');
@@ -106,6 +109,36 @@ describe('anchorOf', () => {
         expect(anchoredRootOf(led, hx(b(0xaa)))).toBe(hx(b(0xdd)));
         expect(anchorOf(led, hx(b(0xab)))).toBeNull();
         expect(anchoredRootOf(led, hx(b(0xab)))).toBeNull();
+    });
+});
+
+describe('32-byte inputs', () => {
+    const ok = hx(b(0x11));
+    const short = 'aa'.repeat(31);
+
+    test('a record key is computed only from two 32-byte values', async () => {
+        expect(await computeRecordKey(ok, ok)).toMatch(/^[0-9a-f]{64}$/);
+        await expect(computeRecordKey(short, ok)).rejects.toThrow('attesterId must be 32-byte hex');
+        await expect(computeRecordKey(ok, short)).rejects.toThrow('payloadHash must be 32-byte hex');
+        await expect(computeRecordKey('', ok)).rejects.toThrow('attesterId must be 32-byte hex');
+        await expect(computeRecordKey('aa'.repeat(33), ok)).rejects.toThrow('attesterId must be 32-byte hex');
+    });
+
+    test('every claim key refuses a short record key', async () => {
+        const refusal = 'must be 32-byte hex';
+        await expect(computeFieldPredicateClaimKey(short, ok, ok, ok, 1n, 0)).rejects.toThrow(`recordKey ${refusal}`);
+        await expect(computeFieldEqualityClaimKey(short, ok, ok, ok, ok)).rejects.toThrow(`recordKey ${refusal}`);
+        await expect(computeFieldMembershipClaimKey(short, ok, ok, ok, ok)).rejects.toThrow(`recordKey ${refusal}`);
+        await expect(computeDocumentIntegrityClaimKey(short, ok, ok, ok, ok, 1)).rejects.toThrow(`recordKeyA ${refusal}`);
+        await expect(computeDocumentDiffClaimKey(ok, ok, short, ok, ok, 1)).rejects.toThrow(`recordKeyB ${refusal}`);
+    });
+
+    test('the ledger readers refuse a short key instead of answering "not there"', async () => {
+        const led = makeLedger({ 0xaa: BigInt(NOW + 1) }, { 0xaa: 0xdd });
+        expect(() => anchorOf(led, short)).toThrow('recordKey must be 32-byte hex');
+        await expect(readPredicateResult({
+            contractAddress: '0xVAULT', claimKey: short, ledger: () => led, queryContractState: async () => ({}), nowSeconds: NOW
+        })).rejects.toThrow('claimKey must be 32-byte hex');
     });
 });
 

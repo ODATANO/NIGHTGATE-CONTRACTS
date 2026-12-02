@@ -4,7 +4,7 @@
  * circuit, so a claim resolves only while its anchor stands.
  */
 
-import { hexToBytes, bytesToHex } from './hex.js';
+import { hexToBytes32, bytesToHex } from './hex.js';
 
 /** Type tags of the persistentHash structs (first struct member). */
 export const CLAIM_TAG = {
@@ -43,7 +43,7 @@ export async function readPredicateResult(deps: ReadPredicateResultDeps): Promis
     if (!state) return null;
 
     const led = deps.ledger(state.data ?? state);
-    const key = hexToBytes(deps.claimKey);
+    const key = hexToBytes32(deps.claimKey, 'claimKey');
     if (!led.claims.member(key)) return false;
     const now = BigInt(Math.floor(deps.nowSeconds ?? Date.now() / 1000));
     return led.claims.lookup(key) > now;
@@ -95,7 +95,7 @@ export async function computeRecordKey(attesterId: string, payloadHash: string):
     const { bytes32, u8 } = await scalarTypes();
     return hashStruct(
         [['tag', u8], ['owner', bytes32], ['payload_hash', bytes32]],
-        { tag: CLAIM_TAG.recordKey, owner: hexToBytes(attesterId), payload_hash: hexToBytes(payloadHash) }
+        { tag: CLAIM_TAG.recordKey, owner: hexToBytes32(attesterId, 'attesterId'), payload_hash: hexToBytes32(payloadHash, 'payloadHash') }
     );
 }
 
@@ -111,7 +111,7 @@ export async function computeFieldPredicateClaimKey(
     const { bytes32, u64, u8 } = await scalarTypes();
     return hashStruct(
         [['tag', u8], ['record_key', bytes32], ['content_root', bytes32], ['schema_id', bytes32], ['field_key', bytes32], ['threshold', u64], ['op', u8]],
-        { tag: CLAIM_TAG.fieldPredicate, record_key: hexToBytes(recordKey), content_root: hexToBytes(contentRoot), schema_id: hexToBytes(schemaId), field_key: hexToBytes(fieldKey), threshold, op: BigInt(op) }
+        { tag: CLAIM_TAG.fieldPredicate, record_key: hexToBytes32(recordKey, 'recordKey'), content_root: hexToBytes32(contentRoot, 'contentRoot'), schema_id: hexToBytes32(schemaId, 'schemaId'), field_key: hexToBytes32(fieldKey, 'fieldKey'), threshold, op: BigInt(op) }
     );
 }
 
@@ -126,7 +126,7 @@ export async function computeFieldEqualityClaimKey(
     const { bytes32, u8 } = await scalarTypes();
     return hashStruct(
         [['tag', u8], ['record_key', bytes32], ['content_root', bytes32], ['schema_id', bytes32], ['field_key', bytes32], ['expected', bytes32]],
-        { tag: CLAIM_TAG.fieldEquality, record_key: hexToBytes(recordKey), content_root: hexToBytes(contentRoot), schema_id: hexToBytes(schemaId), field_key: hexToBytes(fieldKey), expected: hexToBytes(expectedDigest) }
+        { tag: CLAIM_TAG.fieldEquality, record_key: hexToBytes32(recordKey, 'recordKey'), content_root: hexToBytes32(contentRoot, 'contentRoot'), schema_id: hexToBytes32(schemaId, 'schemaId'), field_key: hexToBytes32(fieldKey, 'fieldKey'), expected: hexToBytes32(expectedDigest, 'expectedDigest') }
     );
 }
 
@@ -141,7 +141,7 @@ export async function computeFieldMembershipClaimKey(
     const { bytes32, u8 } = await scalarTypes();
     return hashStruct(
         [['tag', u8], ['record_key', bytes32], ['content_root', bytes32], ['schema_id', bytes32], ['field_key', bytes32], ['set_root', bytes32]],
-        { tag: CLAIM_TAG.fieldMembership, record_key: hexToBytes(recordKey), content_root: hexToBytes(contentRoot), schema_id: hexToBytes(schemaId), field_key: hexToBytes(fieldKey), set_root: hexToBytes(setRoot) }
+        { tag: CLAIM_TAG.fieldMembership, record_key: hexToBytes32(recordKey, 'recordKey'), content_root: hexToBytes32(contentRoot, 'contentRoot'), schema_id: hexToBytes32(schemaId, 'schemaId'), field_key: hexToBytes32(fieldKey, 'fieldKey'), set_root: hexToBytes32(setRoot, 'setRoot') }
     );
 }
 
@@ -170,9 +170,9 @@ export async function computeDocumentIntegrityClaimKey(
         [['tag', u8], ['record_key_a', bytes32], ['content_root_a', bytes32], ['record_key_b', bytes32], ['content_root_b', bytes32], ['schema_id', bytes32], ['allowed_mask', mask]],
         {
             tag: CLAIM_TAG.documentIntegrity,
-            record_key_a: hexToBytes(recordKeyA), content_root_a: hexToBytes(contentRootA),
-            record_key_b: hexToBytes(recordKeyB), content_root_b: hexToBytes(contentRootB),
-            schema_id: hexToBytes(schemaId),
+            record_key_a: hexToBytes32(recordKeyA, 'recordKeyA'), content_root_a: hexToBytes32(contentRootA, 'contentRootA'),
+            record_key_b: hexToBytes32(recordKeyB, 'recordKeyB'), content_root_b: hexToBytes32(contentRootB, 'contentRootB'),
+            schema_id: hexToBytes32(schemaId, 'schemaId'),
             allowed_mask: expandAllowedMask(allowedMask, width)
         }
     );
@@ -192,16 +192,16 @@ export async function computeDocumentDiffClaimKey(
         [['tag', u8], ['record_key_a', bytes32], ['content_root_a', bytes32], ['record_key_b', bytes32], ['content_root_b', bytes32], ['schema_id', bytes32], ['k', u8]],
         {
             tag: CLAIM_TAG.documentDiff,
-            record_key_a: hexToBytes(recordKeyA), content_root_a: hexToBytes(contentRootA),
-            record_key_b: hexToBytes(recordKeyB), content_root_b: hexToBytes(contentRootB),
-            schema_id: hexToBytes(schemaId),
+            record_key_a: hexToBytes32(recordKeyA, 'recordKeyA'), content_root_a: hexToBytes32(contentRootA, 'contentRootA'),
+            record_key_b: hexToBytes32(recordKeyB, 'recordKeyB'), content_root_b: hexToBytes32(contentRootB, 'contentRootB'),
+            schema_id: hexToBytes32(schemaId, 'schemaId'),
             k: BigInt(k)
         }
     );
 }
 
 export function anchorOf(led: PredicateLedger, recordKey: string): { root: string; schema: string } | null {
-    const key = hexToBytes(recordKey);
+    const key = hexToBytes32(recordKey, 'recordKey');
     if (!led.content_anchors.member(key)) return null;
     const a = led.content_anchors.lookup(key);
     return { root: bytesToHex(a.root), schema: bytesToHex(a.schema) };

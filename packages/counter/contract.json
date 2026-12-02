@@ -12,6 +12,7 @@
   "compactRuntime": "0.21.0",
   "languageVersion": "0.28.0",
   "digest": "7ad472159299fab6d4ced649408eccce92ca0308066cc4dbf7882d5e3c64929f",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/counter-v0.2.0",
+  "manifestHash": "284b2f7ec1cda38b2c782c38a84fd9bd6c68bafe90f3a9e527256cb9bff780d5",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/counter-v0.3.0",
   "zkAssetLayout": "flat"
 }

@@ -13,6 +13,8 @@ import manifest from '@odatano/contract-attestation-vault-32/contract.json' with
 and zk-config paths, the circuits, the compiler and runtime versions, the
 generation digest and the release assets the prover keys are fetched from.
 Prover keys are not in the package: `keys/manifest.json` pins their bytes.
+`manifestHash` is the SHA-256 of the compiler manifest, the value midnight-js
+takes as `expectedManifestHash`.
 
 Peer dependency: `@midnight-ntwrk/compact-runtime` at the exact version in
 `contract.json#compactRuntime`.

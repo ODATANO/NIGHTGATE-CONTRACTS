@@ -16,6 +16,7 @@
   "compactRuntime": "0.21.0",
   "languageVersion": "0.28.0",
   "digest": "3caeab2c0b4346d0b83e3aea045bf1dc7fd3bcdc81d94c0a3ea98a50f1bc3f78",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/token-factory-v0.2.0",
+  "manifestHash": "6ceb15bcda3e14016e9a4a043aa2391da7df6c073ea8e1977aec5145eea5c352",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/token-factory-v0.3.0",
   "zkAssetLayout": "flat"
 }

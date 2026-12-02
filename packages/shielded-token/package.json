@@ -1,6 +1,6 @@
 {
     "name": "@odatano/contract-shielded-token",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "Shielded test token Compact contract: mints a fixed amount of its own shielded token to the caller, exercising the zswap circuits.",
     "license": "Apache-2.0",
     "author": "ODATANO",

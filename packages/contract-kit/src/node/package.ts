@@ -27,6 +27,8 @@ export interface ContractManifest {
     languageVersion?: string;
     /** Generation digest of the shipped artifact; a server refuses a package whose files hash differently. */
     digest: string;
+    /** SHA-256 of `compiler/contract-manifest.json` as 64 hex; the value midnight-js takes as `expectedManifestHash`. */
+    manifestHash?: string;
     /** Base URL the prover keys are fetched from. */
     zkAssetUrl: string;
     zkAssetLayout: ZkAssetLayout;

@@ -12,6 +12,7 @@
   "compactRuntime": "0.21.0",
   "languageVersion": "0.28.0",
   "digest": "541297ffd10453b656f5cdaa6163ef49ae51d029ecbb1602e51dd5979aa3625e",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/shielded-token-v0.2.0",
+  "manifestHash": "f94dd4d317fccd4ac1ff59c6b83df8de15a48b69404da9c5595cd6d7221d1a62",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/shielded-token-v0.3.0",
   "zkAssetLayout": "flat"
 }

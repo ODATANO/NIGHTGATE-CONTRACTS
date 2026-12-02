@@ -21,6 +21,7 @@ for (const { name } of LINEAGES) {
         'contract.json',
         `src/${name}.compact`,
         `managed/${name}/compiler/contract-info.json`,
+        `managed/${name}/compiler/contract-manifest.json`,
         `managed/${name}/contract/index.js`,
         `managed/${name}/contract/index.d.ts`,
         `managed/${name}/keys/manifest.json`,

@@ -14,7 +14,9 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { describe, test, expect, beforeAll } from 'vitest';
 import {
     buildAttestationVaultWitnesses,
-    deriveAttestationSecret
+    deriveAttestationSecret,
+    preparePurgeExpired,
+    prepareRetractAttestation
 } from '@odatano/contract-kit';
 import { buildDocumentContentRoot } from '@odatano/contract-kit';
 import {
@@ -649,8 +651,9 @@ describe('bytes equality + set membership', () => {
         expect(await failing(() => v.run(v.attacker, 'retract', 1n, eqKey))).toContain('claim not expired');
         expect(await failing(() => v.run(v.attacker, 'retract', 1n, bytes32(0x55)))).toContain('no claim');
         v.setBlockTime(Number(VALID_UNTIL) + 1);
+        const purge = preparePurgeExpired({ kind: 'claim', key: toHex(eqKey), attestationSecret: attackerSecret });
         try {
-            expect(await failing(() => v.run(v.attacker, 'retract', 1n, eqKey))).toBe('');
+            expect(await failing(() => v.run(v.attacker, purge.circuitId, ...purge.args))).toBe('');
         } finally {
             v.setBlockTime(BLOCK_TIME);
         }
@@ -661,7 +664,8 @@ describe('bytes equality + set membership', () => {
         await v.run(v.owner, 'grantDisclosure', bytesPayload, bytes32(0xc1), 1n);
         await v.run(v.owner, 'bindDocument', bytes32(0xc2), bytesPayload);
         expect(await failing(() => v.run(v.attacker, 'retract', 0n, bytesPayload))).toContain('no attestation');
-        expect(await failing(() => v.run(v.owner, 'retract', 0n, bytesPayload))).toBe('');
+        const retract = prepareRetractAttestation({ payloadHash: toHex(bytesPayload), attestationSecret: ownerSecret });
+        expect(await failing(() => v.run(v.owner, retract.circuitId, ...retract.args))).toBe('');
         const led = v.ledger();
         expect(led.attestations.member(bytesRk())).toBe(false);
         expect(led.content_anchors.member(bytesRk())).toBe(false);

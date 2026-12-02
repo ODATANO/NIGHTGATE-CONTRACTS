@@ -20,9 +20,10 @@ one npm package each, and their companion code.
 packages/<name>/
   package.json              type: module; "." = the compiled contract class; peer: @midnight-ntwrk/compact-runtime (exact)
   contract.json             name, role, privateStateId, artifactPath, zkConfigPath, slotWidth?, circuits,
-                            compiler + runtime versions, generation digest, zkAssetUrl + zkAssetLayout
+                            compiler + runtime versions, generation digest, manifestHash,
+                            zkAssetUrl + zkAssetLayout
   src/<name>.compact        the source
-  managed/<name>/compiler/  contract-info.json
+  managed/<name>/compiler/  contract-info.json, contract-manifest.json
   managed/<name>/contract/  index.js, index.d.ts, index.js.map
   managed/<name>/zkir/      *.zkir, *.bzkir
   managed/<name>/keys/      *.verifier, manifest.json

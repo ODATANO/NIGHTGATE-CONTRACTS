@@ -6,6 +6,7 @@
 import { describe, test, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolveContractPackage, contractPackageDigestProblem, verifierCircuits, checkKeyManifest, readContractPackage } from '@odatano/contract-kit/node';
 import { LINEAGES, packageDir, REPO_ROOT } from '../scripts/lineages.mjs';
@@ -44,6 +45,8 @@ describe('lineage packages', () => {
                 expect(resolved.manifest.zkAssetUrl).toBe(`https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/${l.name}-v${resolved.version}`);
                 expect(resolved.manifest.compactRuntime).toBe('0.21.0');
                 expect(contractPackageDigestProblem(resolved)).toBeNull();
+                const compilerManifest = fs.readFileSync(path.join(resolved.zkConfigPath, 'compiler', 'contract-manifest.json'));
+                expect(resolved.manifest.manifestHash).toBe(crypto.createHash('sha256').update(compilerManifest).digest('hex'));
                 expect(checkKeyManifest(resolved.zkConfigPath)).toEqual([]);
             });
 

@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Writes (or checks) contract.json of every lineage package: role, paths,
 // circuits, compiler and runtime versions from contract-info.json, the
-// generation digest of the committed artifact, and the release-asset base the
-// prover keys are fetched from (derived from the package version).
+// generation digest of the committed artifact, the hash of the compiler manifest
+// and the release-asset base of the prover keys (derived from the package version).
 //
 //   node scripts/write-contract-json.mjs            # write
 //   node scripts/write-contract-json.mjs --check    # fail when a file differs from the fresh output
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { computeArtifactGenerationDigest } from '@odatano/contract-kit/node';
 import { LINEAGES, packageDir, managedDir } from './lineages.mjs';
@@ -41,6 +42,7 @@ export function buildContractJson(l) {
         compactRuntime: info['runtime-version'],
         languageVersion: info['language-version'],
         digest,
+        manifestHash: createHash('sha256').update(readFileSync(path.join(managedDir(l.name), 'compiler', 'contract-manifest.json'))).digest('hex'),
         zkAssetUrl: `${RELEASES}/${releaseTag(l.name, pkg.version)}`,
         zkAssetLayout: 'flat'
     };

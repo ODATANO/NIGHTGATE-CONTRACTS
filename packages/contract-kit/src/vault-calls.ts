@@ -86,11 +86,6 @@ export function prepareRegisterDocument({ documentId, ownerId, mode, attestation
     };
 }
 
-/** Alias of prepareRegisterDocument (mode 0) with the former parameter name. */
-export function prepareRegisterPassport({ passportId, ownerId, attestationSecret }: { passportId: string; ownerId: string; attestationSecret: Uint8Array }): PreparedCall {
-    return prepareRegisterDocument({ documentId: passportId, ownerId, mode: 0, attestationSecret });
-}
-
 /** `bindDocument(document_id, payload_hash)`: one id per payload, one payload per id; a rebind clears the previous pairing. */
 export function prepareBindDocument({ documentId, payloadHash, attestationSecret }: { documentId: string; payloadHash: string; attestationSecret: Uint8Array }): PreparedCall {
     requireSecret(attestationSecret);
@@ -101,35 +96,24 @@ export function prepareBindDocument({ documentId, payloadHash, attestationSecret
     };
 }
 
-/** Alias of prepareBindDocument with the former parameter name. */
-export function prepareBindPassport({ passportId, payloadHash, attestationSecret }: { passportId: string; payloadHash: string; attestationSecret: Uint8Array }): PreparedCall {
-    return prepareBindDocument({ documentId: passportId, payloadHash, attestationSecret });
-}
-
-/**
- * `retract(mode, key)`. Mode 0 removes the caller's own payload (`key` = payload
- * hash). Mode 1 removes an expired claim (`key` = claim key), mode 2 an expired
- * commitment, mode 3 an expired payload mark; anyone may run those three.
- */
-export function prepareRetract({ mode, key, attestationSecret }: { mode: number | bigint; key: string; attestationSecret: Uint8Array }): PreparedCall {
+function retractCall(mode: 0n | 1n, key: string, label: string, attestationSecret: Uint8Array): PreparedCall {
     requireSecret(attestationSecret);
-    const m = BigInt(mode ?? 0);
-    if (m < 0n || m > 3n) throw new Error('mode must be 0 (payload), 1 (expired claim), 2 (expired commitment) or 3 (expired mark)');
     return {
         circuitId: 'retract',
-        args: [m, hexToBytes32(key, 'key')],
+        args: [mode, hexToBytes32(key, label)],
         witnesses: buildAttestationVaultWitnesses({ attestationSecret })
     };
 }
 
+/** `retract(0, payload_hash)`: removes the caller's own payload with its anchor, disclosures and document binding. */
 export function prepareRetractAttestation({ payloadHash, attestationSecret }: { payloadHash: string; attestationSecret: Uint8Array }): PreparedCall {
-    return prepareRetract({ mode: 0, key: payloadHash, attestationSecret });
+    return retractCall(0n, payloadHash, 'payloadHash', attestationSecret);
 }
 
+/** `retract(1, claim_key)`: removes an expired claim. */
 export function preparePurgeExpired({ kind, key, attestationSecret }: { kind: 'claim'; key: string; attestationSecret: Uint8Array }): PreparedCall {
-    const mode = kind === 'claim' ? 1 : null;
-    if (mode === null) throw new Error("kind must be 'claim'");
-    return prepareRetract({ mode, key, attestationSecret });
+    if (kind !== 'claim') throw new Error("kind must be 'claim'");
+    return retractCall(1n, key, 'key', attestationSecret);
 }
 
 /**

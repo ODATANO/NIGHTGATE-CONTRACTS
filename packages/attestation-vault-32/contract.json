@@ -33,6 +33,7 @@
   "compactRuntime": "0.21.0",
   "languageVersion": "0.28.0",
   "digest": "6969eb7451570740a49482839aab46691ebd58a9df025d415db0174613206409",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/attestation-vault-32-v0.2.0",
+  "manifestHash": "1169890a439b4dd5c4b661bdef40ea69110d2068876613551ddabbf401faa5b3",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/attestation-vault-32-v0.3.0",
   "zkAssetLayout": "flat"
 }

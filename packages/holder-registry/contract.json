@@ -15,6 +15,7 @@
   "compactRuntime": "0.21.0",
   "languageVersion": "0.28.0",
   "digest": "7b6c5c6a4e00def33590125d0a145249ccb218b80a20ad408148d370968ebc06",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/holder-registry-v0.2.0",
+  "manifestHash": "f85697fe2a17cde0f1c8c56527ec98a3cd68a975e783b5a6703fecf8b99d364b",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/holder-registry-v0.3.0",
   "zkAssetLayout": "flat"
 }

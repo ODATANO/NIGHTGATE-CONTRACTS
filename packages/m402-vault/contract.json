@@ -20,6 +20,7 @@
   "compactRuntime": "0.21.0",
   "languageVersion": "0.28.0",
   "digest": "29fe922cc6bb62f2404bc7ce0a455ba73c23743de2e26187a4a8e78ce55e6477",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/m402-vault-v0.2.0",
+  "manifestHash": "e6650dbb3b09f5896face3fb5c810b1550f6067de6fd5cb9238ce7d03968fecf",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/m402-vault-v0.3.0",
   "zkAssetLayout": "flat"
 }
