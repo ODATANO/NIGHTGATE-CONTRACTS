@@ -12,11 +12,11 @@
     "domainOf",
     "issuerKey"
   ],
-  "compactCompiler": "0.36.0",
-  "compactRuntime": "0.21.0",
-  "languageVersion": "0.28.0",
-  "digest": "3caeab2c0b4346d0b83e3aea045bf1dc7fd3bcdc81d94c0a3ea98a50f1bc3f78",
-  "manifestHash": "6ceb15bcda3e14016e9a4a043aa2391da7df6c073ea8e1977aec5145eea5c352",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/token-factory-v0.3.0",
+  "compactCompiler": "0.37.0",
+  "compactRuntime": "0.22.0",
+  "languageVersion": "0.29.0",
+  "digest": "e67b7fbbdd53bd5b323965365479d7faeb5472cf21bab952e72173dd1b92eab1",
+  "manifestHash": "2f6d9d3e56f39d0a4e0c436f714d808b810e0b2945e61fa63d4cecc98da38835",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/token-factory-v0.4.0",
   "zkAssetLayout": "flat"
 }

@@ -2,20 +2,20 @@
   "version": 1,
   "prover": {
     "mint": {
-      "sha256": "edead59be4b414cb5432c3e194c50aebd1d96eecd656dde35238be0b0af3a50f",
-      "bytes": 22550232
+      "sha256": "16b0d82106c53bb988b3f02ff1806126c9c8ec363266dcb0ebea175083000c93",
+      "bytes": 22550363
     }
   },
   "verifier": {
     "mint": {
-      "sha256": "811645350850de8821311adcacfb5946224e520e039305427b9922679f288ec0",
+      "sha256": "07023cc8f5b13d1b913e385efccec966672a9c224fecc29e367737f8a100a95d",
       "bytes": 2121
     }
   },
   "zkir": {
     "mint": {
-      "sha256": "f62a373c33f33926250fa3a71020feb8b1d82aa346a4af629316a151cc41f194",
-      "bytes": 1480
+      "sha256": "da4c673a73958a8977443298215c366bdda6c134d98b452fc9a97724b80f2d2b",
+      "bytes": 1611
     }
   }
 }

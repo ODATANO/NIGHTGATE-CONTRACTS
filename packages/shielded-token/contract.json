@@ -8,11 +8,11 @@
     "mint"
   ],
   "pureCircuits": [],
-  "compactCompiler": "0.36.0",
-  "compactRuntime": "0.21.0",
-  "languageVersion": "0.28.0",
-  "digest": "541297ffd10453b656f5cdaa6163ef49ae51d029ecbb1602e51dd5979aa3625e",
-  "manifestHash": "f94dd4d317fccd4ac1ff59c6b83df8de15a48b69404da9c5595cd6d7221d1a62",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/shielded-token-v0.3.0",
+  "compactCompiler": "0.37.0",
+  "compactRuntime": "0.22.0",
+  "languageVersion": "0.29.0",
+  "digest": "69bdf51b25684f714d720fa845402dc41ce32c796d9b6d1314766bc8ed5f765b",
+  "manifestHash": "a4646c3286a2e96c222348a241364bbfd2cec7563c51784fce56d49ad5ea4353",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/shielded-token-v0.4.0",
   "zkAssetLayout": "flat"
 }

@@ -16,11 +16,11 @@
     "deriveReceipt",
     "deriveServiceId"
   ],
-  "compactCompiler": "0.36.0",
-  "compactRuntime": "0.21.0",
-  "languageVersion": "0.28.0",
-  "digest": "29fe922cc6bb62f2404bc7ce0a455ba73c23743de2e26187a4a8e78ce55e6477",
-  "manifestHash": "e6650dbb3b09f5896face3fb5c810b1550f6067de6fd5cb9238ce7d03968fecf",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/m402-vault-v0.3.0",
+  "compactCompiler": "0.37.0",
+  "compactRuntime": "0.22.0",
+  "languageVersion": "0.29.0",
+  "digest": "2770fec85446e48268652478b3b94b6dd70b823126e5cb3d163cc28ed248141d",
+  "manifestHash": "c89095ed2d397cd0b42c94900451a8e8a9a9927cc407e0aac9ef0097e9eae8df",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/m402-vault-v0.4.0",
   "zkAssetLayout": "flat"
 }

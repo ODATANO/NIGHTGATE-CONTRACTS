@@ -29,11 +29,11 @@
     "setLeafHash",
     "slotSalt"
   ],
-  "compactCompiler": "0.36.0",
-  "compactRuntime": "0.21.0",
-  "languageVersion": "0.28.0",
-  "digest": "6a47d38c3a852c137f3fd77a68ba75953b0065b2c1ea58cd754db79a82e8dad0",
-  "manifestHash": "0262d7a0c80543ed57fed917a10e1e70a6673158a034cfd05d48d2ace4edfb0f",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/attestation-vault-v0.3.0",
+  "compactCompiler": "0.37.0",
+  "compactRuntime": "0.22.0",
+  "languageVersion": "0.29.0",
+  "digest": "182a0264eab1a5167ed5e31d8266aaee4c129e925dcd0818037341a86d1ec216",
+  "manifestHash": "96858c8d0a4ddc31bbc1e363c13cfc1e483962eed8b0cdd2a1ad35376de0cc26",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/attestation-vault-v0.4.0",
   "zkAssetLayout": "flat"
 }

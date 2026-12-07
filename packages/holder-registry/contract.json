@@ -11,11 +11,11 @@
   "pureCircuits": [
     "holderEntry"
   ],
-  "compactCompiler": "0.36.0",
-  "compactRuntime": "0.21.0",
-  "languageVersion": "0.28.0",
-  "digest": "7b6c5c6a4e00def33590125d0a145249ccb218b80a20ad408148d370968ebc06",
-  "manifestHash": "f85697fe2a17cde0f1c8c56527ec98a3cd68a975e783b5a6703fecf8b99d364b",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/holder-registry-v0.3.0",
+  "compactCompiler": "0.37.0",
+  "compactRuntime": "0.22.0",
+  "languageVersion": "0.29.0",
+  "digest": "1e585b10ff2449142e756e112218597d55bda390497e33c6c4d4d919639eb857",
+  "manifestHash": "a8e492dbcd04788c179575ae28777ad473caae1d8c4178c938f43e16c084f97c",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/holder-registry-v0.4.0",
   "zkAssetLayout": "flat"
 }

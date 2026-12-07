@@ -2,8 +2,8 @@
   "version": 1,
   "prover": {
     "registerHolder": {
-      "sha256": "2d8f75ac9fae020cbf11ded9769361a15a9ca908e288aaf21c4f7ffe162c249a",
-      "bytes": 45095020
+      "sha256": "8324afd58343759e6ea54dcd09a19830ddb9383129c843d6b68cae23ae6c11ac",
+      "bytes": 45095414
     },
     "unregisterHolder": {
       "sha256": "4156e9cab3f0ce171ddb4d0caa35cd44726d5fa0b340ad34f8f405c6d40a1f8d",
@@ -12,7 +12,7 @@
   },
   "verifier": {
     "registerHolder": {
-      "sha256": "0f22df5c9a1c8094020eb7a4fe07d433672f1ae641eda00ce83b3cb8d4d30588",
+      "sha256": "35113220b464112bed329b68d7880b0500853eb6c7987929792b77528e72bf73",
       "bytes": 2121
     },
     "unregisterHolder": {
@@ -22,8 +22,8 @@
   },
   "zkir": {
     "registerHolder": {
-      "sha256": "9e0c230c14e74a9afa33f9174fa5d788eec421168f7fd9b8908fb0d24e63e03c",
-      "bytes": 1884
+      "sha256": "fff7941c710eec9ed6291455f3ff07b6466ecdb68e939d2aec30aa59d8a1e159",
+      "bytes": 2278
     },
     "unregisterHolder": {
       "sha256": "f1db1238a09b6f99da7410f87d5681805488131a1232adadbbbb4f56824c5b38",

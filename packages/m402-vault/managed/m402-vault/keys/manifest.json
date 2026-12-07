@@ -2,16 +2,16 @@
   "version": 1,
   "prover": {
     "deposit": {
-      "sha256": "bca2ad3af05f78dd3712d090834f2338ba0905eacc4779aa8658003106727105",
-      "bytes": 45096467
+      "sha256": "a6359c2c2eea10fd4d46528d6518fae06253789d8309d3cd73df409d0de5b6e7",
+      "bytes": 45096995
     },
     "pay": {
-      "sha256": "4e8f69ab82df340affba2fbf1902812fba60f23e91cbfe2d055bf8d229f42a17",
-      "bytes": 22551479
+      "sha256": "84e6b1b84916f6bb70667bdfce2c2ddd555357896b793943cd082951d18f6161",
+      "bytes": 22551610
     },
     "redeem": {
-      "sha256": "52b9e5d5cd97303e18d16c921a0d62c76a4f99fda04a415e8d8bc9d675b5eccc",
-      "bytes": 22550857
+      "sha256": "1f29dc1700c0e5f3fd6d95bef3b2b1c4875bb43614c5fb7a1ab8b392d3ea012f",
+      "bytes": 22550988
     },
     "registerService": {
       "sha256": "cc451a10c478a0f792a0d5208be652f25edbf24757d9cc7b7b8f3486bc115fba",
@@ -24,15 +24,15 @@
   },
   "verifier": {
     "deposit": {
-      "sha256": "3967aa980c22fa7db0111c36ab0580752d1c27d242cbef9461fea2b2c0562566",
+      "sha256": "fa1f6e7dc50e2321009d3de5785f8d2cd33542e074a1e83331e40676641a9fa7",
       "bytes": 2121
     },
     "pay": {
-      "sha256": "44146e9d3102fc60deb47d61cc44029424f841c589322d9944b866b9e8d44a34",
+      "sha256": "fc5d90d7b3179b5c0be15d84ba67b8f601f0ad1eac5cbc1c398e33ebf647ea61",
       "bytes": 2121
     },
     "redeem": {
-      "sha256": "13b94ab51c5988bbfd64c2aabd243da27a3ffffe298aa7041ef957480d2fb915",
+      "sha256": "4bb0416218e98a2c1ad531cee09dee13376b6864e8cc003f8ad7509467c98947",
       "bytes": 2121
     },
     "registerService": {
@@ -46,16 +46,16 @@
   },
   "zkir": {
     "deposit": {
-      "sha256": "c6e5dc6d41e7ddeb96bfda38a3541547550dd6df0c8eb94f32480dd0d0dc2b5b",
-      "bytes": 3331
+      "sha256": "112bbbea7d943ce30aa27fbb663eaa1b2b3a416b2e8635b269613d484efb8432",
+      "bytes": 3859
     },
     "pay": {
-      "sha256": "97bb250228801e0201a6972cf95ace913acc46a3f8d1f12cc1a3e4a55c3e29d5",
-      "bytes": 2727
+      "sha256": "49b5191ba248fcddaa64b1b6f75b80bbde32259a6c475df01c7fc475a897265c",
+      "bytes": 2858
     },
     "redeem": {
-      "sha256": "dee45be565f8df2ccd11fbfa1eedfe52d60ba3e8b0246ae86e66cc6559e245d7",
-      "bytes": 2105
+      "sha256": "ae17e60317bf17af32b1a07a8b1f7716857a2063de3bf200fa2432e14b1fc9c2",
+      "bytes": 2236
     },
     "registerService": {
       "sha256": "1673773856c602c25845c5c670d32f83989afc09901126990159960582d125f0",

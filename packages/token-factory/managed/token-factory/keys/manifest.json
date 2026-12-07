@@ -2,32 +2,32 @@
   "version": 1,
   "prover": {
     "burn": {
-      "sha256": "34a6a9b472c855b7835e31a63726c47d0e80021921b982c3b56b823753bec7d0",
-      "bytes": 45095741
+      "sha256": "25e27ddc061250f327545993ca725312f61161ff312f780ee3fd8d20cd0fb338",
+      "bytes": 45096134
     },
     "mint": {
-      "sha256": "dc15e4fba96e747a4c6f6da3fa951e0b331e0e2c495d4cfb0fefd4a628390de9",
-      "bytes": 45095692
+      "sha256": "bd2ddba8837d64024e98cb6c8c41667fc409186bbd5a3dbce2de718a98a67392",
+      "bytes": 45095823
     }
   },
   "verifier": {
     "burn": {
-      "sha256": "c50b1d268b481eb9a32de7d5d9345adf9c6847b6b682b0e04c19cc40d44083b7",
+      "sha256": "0f6a08646e983e10f5750a0baa5cfa41e5897853c57c86f433afaf7f1c6d494d",
       "bytes": 2121
     },
     "mint": {
-      "sha256": "04518f51e577cd5cdd7b81e71370d1bb324b5778cdcc8ce8edf72630e9740042",
+      "sha256": "e5cbea3a1328704f6ed864fcdf9e0dc7aedfbbf0b4b867ae714ded7614754699",
       "bytes": 2121
     }
   },
   "zkir": {
     "burn": {
-      "sha256": "b41bc3c9ce22bf65ed222fa375d33d39faa0f2e13778cab6793979178ee8cd4c",
-      "bytes": 2605
+      "sha256": "7819567bf66be240913ede8da203db3e6da33fa760f699136d39f3e898ac5ec4",
+      "bytes": 2998
     },
     "mint": {
-      "sha256": "cdb98bd6a2a3ef91eb554f1e428d437c6b8f4905f245cca7820e0083233b036d",
-      "bytes": 2556
+      "sha256": "aa71ac04083ab2e141b8863efcba9905813dd9cc6596ac5d61a72207290612ff",
+      "bytes": 2687
     }
   }
 }

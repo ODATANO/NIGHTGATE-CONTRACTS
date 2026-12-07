@@ -1,5 +1,5 @@
 import * as __compactRuntime from '@midnight-ntwrk/compact-runtime';
-__compactRuntime.checkRuntimeVersion('0.21.0');
+__compactRuntime.checkRuntimeVersion('0.22.0');
 
 const _descriptor_0 = new __compactRuntime.CompactTypeBytes(32);
 
@@ -530,7 +530,15 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(cm_0),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newNull().encode() } },
+                                                 value: __compactRuntime.StateValue.newArray()
+                                                          .arrayPush(__compactRuntime.StateValue.newNull())
+                                                          .encode() } },
+                                       { dup: { n: 2 } },
+                                       { dup: { n: 2 } },
+                                       'member',
+                                       { idx: { cached: true,
+                                                pushPath: false,
+                                                path: [ { tag: 'stack' }] } },
                                        { ins: { cached: true, n: 2 } },
                                        { swap: { n: 0 } }]);
     if (!recipient_0.is_left
@@ -563,7 +571,15 @@ export class Contract {
                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(cm_0),
                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
                                          { push: { storage: false,
-                                                   value: __compactRuntime.StateValue.newNull().encode() } },
+                                                   value: __compactRuntime.StateValue.newArray()
+                                                            .arrayPush(__compactRuntime.StateValue.newNull())
+                                                            .encode() } },
+                                         { dup: { n: 2 } },
+                                         { dup: { n: 2 } },
+                                         'member',
+                                         { idx: { cached: true,
+                                                  pushPath: false,
+                                                  path: [ { tag: 'stack' }] } },
                                          { ins: { cached: true, n: 2 } },
                                          { swap: { n: 0 } }]);
     }
@@ -610,7 +626,15 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(tmp_0),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newNull().encode() } },
+                                                 value: __compactRuntime.StateValue.newArray()
+                                                          .arrayPush(__compactRuntime.StateValue.newNull())
+                                                          .encode() } },
+                                       { dup: { n: 2 } },
+                                       { dup: { n: 2 } },
+                                       'member',
+                                       { idx: { cached: true,
+                                                pushPath: false,
+                                                path: [ { tag: 'stack' }] } },
                                        { ins: { cached: true, n: 2 } },
                                        { swap: { n: 0 } }]);
     return [];
@@ -646,7 +670,15 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(tmp_0),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newNull().encode() } },
+                                                 value: __compactRuntime.StateValue.newArray()
+                                                          .arrayPush(__compactRuntime.StateValue.newNull())
+                                                          .encode() } },
+                                       { dup: { n: 2 } },
+                                       { dup: { n: 2 } },
+                                       'member',
+                                       { idx: { cached: true,
+                                                pushPath: false,
+                                                path: [ { tag: 'stack' }] } },
                                        { ins: { cached: true, n: 2 } },
                                        { swap: { n: 0 } }]);
     let t_0;
@@ -679,7 +711,15 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(tmp_1),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newNull().encode() } },
+                                                 value: __compactRuntime.StateValue.newArray()
+                                                          .arrayPush(__compactRuntime.StateValue.newNull())
+                                                          .encode() } },
+                                       { dup: { n: 2 } },
+                                       { dup: { n: 2 } },
+                                       'member',
+                                       { idx: { cached: true,
+                                                pushPath: false,
+                                                path: [ { tag: 'stack' }] } },
                                        { ins: { cached: true, n: 2 } },
                                        { swap: { n: 0 } }]);
     if (!recipient_0.is_left
@@ -701,7 +741,15 @@ export class Contract {
                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(tmp_2),
                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
                                          { push: { storage: false,
-                                                   value: __compactRuntime.StateValue.newNull().encode() } },
+                                                   value: __compactRuntime.StateValue.newArray()
+                                                            .arrayPush(__compactRuntime.StateValue.newNull())
+                                                            .encode() } },
+                                         { dup: { n: 2 } },
+                                         { dup: { n: 2 } },
+                                         'member',
+                                         { idx: { cached: true,
+                                                  pushPath: false,
+                                                  path: [ { tag: 'stack' }] } },
                                          { ins: { cached: true, n: 2 } },
                                          { swap: { n: 0 } }]);
     }
@@ -737,7 +785,15 @@ export class Contract {
                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(cm_0),
                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
                                          { push: { storage: false,
-                                                   value: __compactRuntime.StateValue.newNull().encode() } },
+                                                   value: __compactRuntime.StateValue.newArray()
+                                                            .arrayPush(__compactRuntime.StateValue.newNull())
+                                                            .encode() } },
+                                         { dup: { n: 2 } },
+                                         { dup: { n: 2 } },
+                                         'member',
+                                         { idx: { cached: true,
+                                                  pushPath: false,
+                                                  path: [ { tag: 'stack' }] } },
                                          { ins: { cached: true, n: 2 } },
                                          { swap: { n: 0 } }]);
       __compactRuntime.queryLedgerState(context,
@@ -754,7 +810,15 @@ export class Contract {
                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(cm_0),
                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
                                          { push: { storage: false,
-                                                   value: __compactRuntime.StateValue.newNull().encode() } },
+                                                   value: __compactRuntime.StateValue.newArray()
+                                                            .arrayPush(__compactRuntime.StateValue.newNull())
+                                                            .encode() } },
+                                         { dup: { n: 2 } },
+                                         { dup: { n: 2 } },
+                                         'member',
+                                         { idx: { cached: true,
+                                                  pushPath: false,
+                                                  path: [ { tag: 'stack' }] } },
                                          { ins: { cached: true, n: 2 } },
                                          { swap: { n: 0 } }]);
       return { change: this._some_0(changeCoin_0), sent: output_0 };
@@ -1268,8 +1332,8 @@ export const pureCircuits = {
   }
 };
 export const expectedVk = {
-  'burn': 'c50b1d268b481eb9a32de7d5d9345adf9c6847b6b682b0e04c19cc40d44083b7',
-  'mint': '04518f51e577cd5cdd7b81e71370d1bb324b5778cdcc8ce8edf72630e9740042',
+  'burn': '0f6a08646e983e10f5750a0baa5cfa41e5897853c57c86f433afaf7f1c6d494d',
+  'mint': 'e5cbea3a1328704f6ed864fcdf9e0dc7aedfbbf0b4b867ae714ded7614754699',
 };
 
 export const circuitSignatures = {

@@ -8,11 +8,11 @@
     "increment"
   ],
   "pureCircuits": [],
-  "compactCompiler": "0.36.0",
-  "compactRuntime": "0.21.0",
-  "languageVersion": "0.28.0",
-  "digest": "7ad472159299fab6d4ced649408eccce92ca0308066cc4dbf7882d5e3c64929f",
-  "manifestHash": "284b2f7ec1cda38b2c782c38a84fd9bd6c68bafe90f3a9e527256cb9bff780d5",
-  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/counter-v0.3.0",
+  "compactCompiler": "0.37.0",
+  "compactRuntime": "0.22.0",
+  "languageVersion": "0.29.0",
+  "digest": "32ef365d5c2a343363793b3204e0c7a5944d7f93148900d389b882bb916fa108",
+  "manifestHash": "34e701bd4ee1dc9bb97a6fc5ef759d952914c3dfdd6a3ceb8c2d21ff4ccf9d71",
+  "zkAssetUrl": "https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/counter-v0.4.0",
   "zkAssetLayout": "flat"
 }

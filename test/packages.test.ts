@@ -15,13 +15,13 @@ const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 
 /** Generation digests of the shipped artifacts. */
 const PINNED: Record<string, string> = {
-    'counter': '7ad472159299fab6d4ced649408eccce92ca0308066cc4dbf7882d5e3c64929f',
-    'shielded-token': '541297ffd10453b656f5cdaa6163ef49ae51d029ecbb1602e51dd5979aa3625e',
-    'token-factory': '3caeab2c0b4346d0b83e3aea045bf1dc7fd3bcdc81d94c0a3ea98a50f1bc3f78',
-    'holder-registry': '7b6c5c6a4e00def33590125d0a145249ccb218b80a20ad408148d370968ebc06',
-    'attestation-vault': '6a47d38c3a852c137f3fd77a68ba75953b0065b2c1ea58cd754db79a82e8dad0',
-    'attestation-vault-32': '6969eb7451570740a49482839aab46691ebd58a9df025d415db0174613206409',
-    'm402-vault': '29fe922cc6bb62f2404bc7ce0a455ba73c23743de2e26187a4a8e78ce55e6477'
+    'counter': '32ef365d5c2a343363793b3204e0c7a5944d7f93148900d389b882bb916fa108',
+    'shielded-token': '69bdf51b25684f714d720fa845402dc41ce32c796d9b6d1314766bc8ed5f765b',
+    'token-factory': 'e67b7fbbdd53bd5b323965365479d7faeb5472cf21bab952e72173dd1b92eab1',
+    'holder-registry': '1e585b10ff2449142e756e112218597d55bda390497e33c6c4d4d919639eb857',
+    'attestation-vault': '182a0264eab1a5167ed5e31d8266aaee4c129e925dcd0818037341a86d1ec216',
+    'attestation-vault-32': 'ab59e0d7f9d71a3c8586bc3c9c0011a7362de73409391e1d13aac460887d6cd0',
+    'm402-vault': '2770fec85446e48268652478b3b94b6dd70b823126e5cb3d163cc28ed248141d'
 };
 
 describe('lineage packages', () => {
@@ -43,7 +43,7 @@ describe('lineage packages', () => {
                 expect(fs.existsSync(resolved.artifactPath)).toBe(true);
                 expect(resolved.manifest.circuits).toEqual(verifierCircuits(resolved.zkConfigPath));
                 expect(resolved.manifest.zkAssetUrl).toBe(`https://github.com/ODATANO/NIGHTGATE-CONTRACTS/releases/download/${l.name}-v${resolved.version}`);
-                expect(resolved.manifest.compactRuntime).toBe('0.21.0');
+                expect(resolved.manifest.compactRuntime).toBe('0.22.0');
                 expect(contractPackageDigestProblem(resolved)).toBeNull();
                 const compilerManifest = fs.readFileSync(path.join(resolved.zkConfigPath, 'compiler', 'contract-manifest.json'));
                 expect(resolved.manifest.manifestHash).toBe(crypto.createHash('sha256').update(compilerManifest).digest('hex'));
